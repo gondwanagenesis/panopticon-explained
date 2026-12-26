@@ -13,7 +13,7 @@ With the cut-off fixed beforehand, **1,663 of 1,668 visits were found (99.7%)**,
 
 ## The same effort, three versions
 
-Each row lets all three open the same share of the empty photos. **The Vector Sieve** is the old way: one score for each photo. **Grouped by minute** means photos taken within a minute are stacked, and a person opens the best one. FP:TP is the number of blank photos opened for each animal photo opened.
+Each row lets all three open the same share of the empty photos. **The Vector Sieve** is the old way: one score for each photo. **Grouped by minute** means photos taken within a minute are stacked, a person opens the best one, and the pile re-sorts as they answer. FP:TP is the number of blank photos opened for each animal photo opened.
 
 | Empty photos opened | Visits found: The Vector Sieve (old) | Double Take | Double Take, grouped by minute | FP:TP: Vector Sieve / Double Take / grouped |
 |---|---|---|---|---|
