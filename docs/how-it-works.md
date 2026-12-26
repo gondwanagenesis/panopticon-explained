@@ -4,7 +4,9 @@
 
 ## The space everything lives in
 
-The eyes are **DINOv3**, Meta's vision transformer: 24 layers and about 300 million numbers, learned from 1.7 billion photos with no labels. We do not change it.
+The eyes are **DINOv3**, Meta's vision transformer: 24 layers and about 300 million parameters, learned from 1.7 billion photos with no labels. We do not change it.
+
+Below, a model's size is its number of **parameters**: the adjustable values inside it that training sets. They are not counts of neurons.
 
 It cuts a photo into small squares and turns each one into a list of 1,024 numbers, which is a point in a 1,024-dimensional space. Squares that look alike point the same way. A square holding something new points somewhere else, and the angle between them measures how strange it is.
 
@@ -18,22 +20,22 @@ Sunlight, shadows and night also move the points. So day and night photos have s
 
 Every photo is read once and given a first score. Used on its own, this is the old way. Six kinds of small reader look at it, some at the photo as it is, others with the camera's usual view taken out.
 
-| Reader | What it looks at | Numbers in each copy |
+| Reader | What it looks at | Parameters in each copy |
 |---|---|---|
-| **Whole-photo reader** | one summary of the entire picture | 8,193 |
-| **Patch reader** | 64 regions and windows of them; keeps the three most animal-like, so one small animal in a corner is enough | 268,924 |
+| **Whole-photo reader** | one summary of the entire picture | 2,049 |
+| **Patch reader** | 64 regions and windows of them; keeps the three most animal-like, so one small animal in a corner is enough | 262,780 |
 | **Background reader A** | each region with the camera's usual view taken out | 262,402 |
 | **Background reader B** | the same question, judged from the whole picture | 131,330 |
 | **Background reader C** | the same question, a third way | 262,402 |
-| **Time reader** | a small transformer over the photo and up to four frames before and after it: leaves stay, animals arrive and leave | 532,225 |
+| **Time reader** | a small transformer over the photo and up to four frames before and after it: leaves stay, animals arrive and leave | 528,129 |
 
-Each reader is trained three times from different starting points, and the three vote.
+We train three copies of each reader, each from different random starting values. Each copy scores the photo on its own, and the three scores are averaged. One training run can pick up quirks by chance; the average is steadier.
 
 ## Second look: Double Take
 
 **Memory.** The photo is divided into 3,200 places. Each is compared with the same place, and its near surroundings, in up to 64 other photos from the same camera, taken at least ten minutes away and drawn from its quietest half. A place that matches something seen before is familiar. A place that matches nothing stands out. Nothing is trained here.
 
-**Close look.** The four places that stand out most are cut out and enlarged, each beside the same place at another time. DINOv3 reads both, and the **close-look judge** (1,051,137 numbers, three copies) scores the difference.
+**Close look.** The four places that stand out most are cut out and enlarged, each beside the same place at another time. DINOv3 reads both, and the **close-look judge** (1,051,137 parameters in each of three copies, their scores averaged) scores the difference.
 
 **One score.** The Vector Sieve's score and the close look are put on a common scale, then added: half the Vector Sieve's score plus the close look.
 
@@ -51,7 +53,7 @@ The estimates come from two very small curves that turn a score into a chance. O
 
 ![The small models, each with its size](../figures/models.svg)
 
-All of them are small layers on top of DINOv3's vectors: 21 networks, about 7.5 million numbers in all, a fortieth of the size of the eyes.
+All of them are small layers on top of DINOv3's vectors: 21 networks, about 7.5 million parameters in all, a fortieth of the size of the eyes.
 
 ## Where it came from
 
