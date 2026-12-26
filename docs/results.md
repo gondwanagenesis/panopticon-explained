@@ -13,9 +13,9 @@ With the cut-off fixed beforehand, **1,663 of 1,668 visits were found (99.7%)**,
 
 ## The same effort, three versions
 
-Each row lets all three open the same share of the empty photos. "Before" is the single first score. FP:TP is the number of blank photos opened for each animal photo opened.
+Each row lets all three open the same share of the empty photos. **The Vector Sieve** is the old way: one score for each photo. **Grouped by minute** means photos taken within a minute are stacked, and a person opens the best one. FP:TP is the number of blank photos opened for each animal photo opened.
 
-| Empty photos opened | Visits found: before | Double Take | Double Take in moments | FP:TP: before / Double Take / in moments |
+| Empty photos opened | Visits found: The Vector Sieve (old) | Double Take | Double Take, grouped by minute | FP:TP: Vector Sieve / Double Take / grouped |
 |---|---|---|---|---|
 | 1% | 91.5% | 95.0% | **98.1%** | 0.24 / 0.27 / 1.8 |
 | 2% | 93.8% | 96.5% | **98.9%** | 0.51 / 0.53 / 3.5 |
@@ -24,20 +24,20 @@ Each row lets all three open the same share of the empty photos. "Before" is the
 | 10% | 97.1% | 99.0% | **99.8%** | 2.6 / 2.6 / 17.5 |
 | 14.5% | 97.2% | 99.2% | **99.94%** | 3.7 / 3.8 / 25.3 |
 
-The ratio in moments looks worse although the work is far less: folding turns a visit's many photos into one, so there are fewer animal photos to divide by. Counting the work itself:
+The ratio after grouping looks worse although the work is far less: grouping turns a visit's many photos into one, so there are fewer animal photos to divide by. Counting the work itself:
 
 | To find about 99% of visits | Photos to open, of 325,602 |
 |---|---|
 | Double Take, one by one | about 42,700 |
-| Double Take, in moments | about 7,400 to 8,300 |
+| Double Take, grouped by minute | about 7,400 to 8,300 |
 
-Folding into moments is the largest part of that saving.
+Grouping is the largest part of that saving.
 
 ## By kind of animal
 
 At the fixed cut-off's effort:
 
-| Kind | Visits | Before | Double Take | In moments |
+| Kind | Visits | The Vector Sieve (old) | Double Take | Grouped by minute |
 |---|---|---|---|---|
 | Small litter animals: frogs, toads, skinks, salamanders | 168 | 121 | 153 | **163** |
 | Mammals | 1,182 | 1,180 | 1,180 | 1,182 |
@@ -48,7 +48,7 @@ At the fixed cut-off's effort:
 
 ## A second test, opened once
 
-On 19 other cameras, sealed away until the method was fixed and then run a single time (383 visits), the second look raised the visits found from **89.8% to 96.6%** at equal effort.
+On 19 other cameras, sealed away until the method was fixed and then run a single time (383 visits), The Vector Sieve found **89.8%** of visits and Double Take **96.6%**, at equal effort.
 
 ## The running service
 
@@ -64,6 +64,6 @@ A separate study, not part of anything above, names what it finds. At new bucket
 - Only 7 test visits were salamanders. All three versions found all 7, so this test says little about them.
 - 1,648 of the 1,668 visits come from one survey project's cameras. New kinds of places may do worse.
 - These 22 cameras had been used once before, to test the second look.
-- Some visits were found through a strip rather than the opened photo. Nobody has yet measured whether a person always spots the animal in a strip.
+- Some visits were found through the other photos in a group rather than the opened one. Nobody has yet measured whether a person always spots the animal there.
 - A person still makes every call.
 - The method should suit any camera that watches one scene, but it has only been tested on camera traps.

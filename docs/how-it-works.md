@@ -14,9 +14,9 @@ This is why Panopticon does not need to be taught what each animal looks like. A
 
 Sunlight, shadows and night also move the points. So day and night photos have separate memories, and a trained judge has the last word on whether a change is an animal.
 
-## First look: the Vector Sieve
+## First look: The Vector Sieve (the old way)
 
-Every photo is read once and given a first score. Six kinds of small reader look at it, some at the photo as it is, others with the camera's usual view taken out.
+Every photo is read once and given a first score. Used on its own, this is the old way. Six kinds of small reader look at it, some at the photo as it is, others with the camera's usual view taken out.
 
 | Reader | What it looks at | Numbers in each copy |
 |---|---|---|
@@ -35,13 +35,13 @@ Each reader is trained three times from different starting points, and the three
 
 **Close look.** The four places that stand out most are cut out and enlarged, each beside the same place at another time. DINOv3 reads both, and the **close-look judge** (1,051,137 numbers, three copies) scores the difference.
 
-**One score.** The first score and the close look are put on a common scale, then added: half the first score plus the close look.
+**One score.** The Vector Sieve's score and the close look are put on a common scale, then added: half the Vector Sieve's score plus the close look.
 
 ![A photo followed through the second look](../figures/example.jpg)
 
 ## For the person
 
-- **Moments.** Photos within a minute fold into one strip, the likeliest first. The person opens one and sees the rest beside it.
+- **Grouping by minute.** Photos taken within a minute are stacked, with the likeliest on top. The person opens that one and sees the rest beside it.
 - **Re-sorting.** After every ten answers the pile sorts itself again: a confirmed animal lifts its neighbours in time, and an empty one lowers its look-alikes.
 - **One slider.** As it moves, it shows the estimated animal visits on the card, the visits likely to be missed, blank photos per animal, and how much there is to look at.
 
